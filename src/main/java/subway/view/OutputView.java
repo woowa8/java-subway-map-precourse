@@ -1,12 +1,25 @@
 package subway.view;
 
+import subway.domain.Gap;
 import subway.domain.Line;
+import subway.domain.MainMenu;
 import subway.domain.Station;
 
 import java.util.List;
 import java.util.Map;
 
 public class OutputView {
+
+    public void printRegisterSuccess(MainMenu menu){
+        System.out.println("[INFO] " + menu.getDisplayName() + "이 등록되었습니다.");
+        System.out.println();
+    }
+
+    public void printDeleteSuccess(MainMenu menu){
+        System.out.println("[INFO] " + menu.getDisplayName() + "이 삭제되었습니다.");
+        System.out.println();
+    }
+
     public void printMain() {
         System.out.println("## 메인 화면");
         System.out.println("1. 역 관리");
@@ -43,13 +56,15 @@ public class OutputView {
         System.out.println();
     }
 
-    public void printAllSubway(List<Line> lines, Map<Line, List<Station>> gaps) {
+    public void printAllSubway(List<Line> lines, Map<Line, Gap> gaps) {
         System.out.println("## 지하철 노선도");
         for(Line line : lines) {
             System.out.println("[INFO] " + line.getName());
             System.out.println("[INFO] ---");
 
-            List<Station> stations = gaps.get(line);
+            Gap gap = gaps.get(line);
+            List<Station> stations = gap.getStations();
+
             printAllStations(stations);
         }
     }
