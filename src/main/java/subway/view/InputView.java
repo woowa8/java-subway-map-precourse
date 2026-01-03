@@ -17,6 +17,7 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 원하는 기능을 선택하세요.");
             String choice = sc.nextLine();
+            System.out.println();
 
             if(!choice.matches("[1-4]") && !choice.matches("[Q|B]")){
                 throw new IllegalArgumentException("[ERROR] 선택할 수 없는 기능입니다.");
@@ -32,6 +33,7 @@ public class InputView {
             System.out.println("## 등록할 역 이름을 입력하세요.");
             Scanner sc = new Scanner(System.in);
             String name = sc.nextLine();
+            System.out.println();
 
             return new Station(name);
         });
@@ -41,17 +43,20 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 삭제할 역 이름을 입력하세요.");
             Scanner sc = new Scanner(System.in);
+            String name = sc.nextLine();
+            System.out.println();
 
-            return sc.nextLine();
+            return name;
         });
     }
 
     // 2. 노선 기능
-    public Line registrationLineName(){
+    public Line registrationLine(){
         return retryOnError(() -> {
             System.out.println("## 등록할 노선 이름을 입력하세요.");
             Scanner sc = new Scanner(System.in);
             String name = sc.nextLine();
+            System.out.println();
 
             return new Line(name);
         });
@@ -61,8 +66,10 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 등록할 노선의 " + target + " 종점역 이름을 입력하세요.");
             Scanner sc = new Scanner(System.in);
+            String name = sc.nextLine();
+            System.out.println();
 
-            return sc.nextLine();
+            return name;
         });
     }
 
@@ -70,8 +77,10 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 삭제할 노선 이름을 입력하세요.");
             Scanner sc = new Scanner(System.in);
+            String name = sc.nextLine();
+            System.out.println();
 
-            return sc.nextLine();
+            return name;
         });
     }
 
@@ -80,8 +89,10 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 노선을 입력하세요.");
             Scanner sc = new Scanner(System.in);
+            String name = sc.nextLine();
+            System.out.println();
 
-            return sc.nextLine();
+            return name;
         });
     }
 
@@ -89,8 +100,10 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 역이름을 입력하세요.");
             Scanner sc = new Scanner(System.in);
+            String name = sc.nextLine();
+            System.out.println();
 
-            return sc.nextLine();
+            return name;
         });
     }
 
@@ -98,9 +111,10 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 순서를 입력하세요.");
             Scanner sc = new Scanner(System.in);
-            String choice = sc.nextLine();
+            int order = Integer.parseInt(sc.nextLine());
+            System.out.println();
 
-            return Integer.parseInt(choice);
+            return order;
         });
     }
 
@@ -108,8 +122,10 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 삭제할 구간의 노선 이름을 입력하세요.");
             Scanner sc = new Scanner(System.in);
+            String name = sc.nextLine();
+            System.out.println();
 
-            return sc.nextLine();
+            return name;
         });
     }
 
@@ -117,8 +133,10 @@ public class InputView {
         return retryOnError(() -> {
             System.out.println("## 삭제할 구간의 역을 입력하세요.");
             Scanner sc = new Scanner(System.in);
+            String name = sc.nextLine();
+            System.out.println();
 
-            return sc.nextLine();
+            return name;
         });
     }
 
